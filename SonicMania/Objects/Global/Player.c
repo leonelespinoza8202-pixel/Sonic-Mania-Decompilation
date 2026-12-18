@@ -12,7 +12,7 @@ ObjectPlayer *Player;
 Hitbox Player_FallbackHitbox = { -10, -20, 10, 20 };
 
 void Player_Update(void)
-{
+{player->rings = 999;
     RSDK_THIS(Player);
 
 #if MANIA_USE_PLUS
@@ -642,7 +642,7 @@ void Player_Create(void *data)
         // Handle Powerups
         self->rings           = Player->rings;
         self->ringExtraLife   = Player->ringExtraLife;
-        Player->rings         = 0;
+        // Player->rings         = 0;
         Player->ringExtraLife = 100;
         self->hyperRing       = (Player->powerups >> 6) & 1;
         Player->powerups &= ~0x40;
@@ -925,7 +925,7 @@ void Player_GiveRings(EntityPlayer *player, int32 amount, bool32 playSfx)
 
     player->rings = CLAMP(player->rings + amount, 0, 999);
 
-    if (player->rings >= player->ringExtraLife) {
+    if (player->rings >= 1) player->ringExtraLife) {
         Player_GiveLife(player);
         player->ringExtraLife += 100;
         // literally 1984
@@ -3613,7 +3613,7 @@ void Player_Hit(EntityPlayer *player)
             if (player->hyperRing)
                 Ring_LoseHyperRings(player, player->rings, player->collisionPlane);
             else
-                Ring_LoseRings(player, player->rings, player->collisionPlane);
+                // Ring_LoseRings(player, player->rings, player->collisionPlane);
 
             player->hyperRing     = false;
             player->rings         = 0;
